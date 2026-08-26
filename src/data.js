@@ -75,9 +75,6 @@ export const WHY = [
 ];
 
 export const STATS = [
-  ["35+", "Years of experience"],
-  ["500+", "Clients served"],
-  ["20+", "Countries reached"],
   ["6", "Core product lines"],
 ];
 

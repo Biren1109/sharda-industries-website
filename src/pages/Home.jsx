@@ -17,11 +17,7 @@ export default function Home({ navigate }) {
             <p className="eyebrow">Built for industry</p>
             <h2>Experience that shows up in every shipment.</h2>
           </div>
-          <div className="stats">
-            <div><strong>35+</strong><span>Years of experience</span></div>
-            <div><strong>500+</strong><span>Global clients</span></div>
-            <div><strong>20+</strong><span>Countries served</span></div>
-          </div>
+          
         </div>
       </section>
       <section className="home-cta">
