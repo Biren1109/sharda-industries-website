@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { PRODUCTS, FAQS } from "../data";
+import { PRODUCTS, FAQS, PRODUCT_CATEGORIES } from "../data";
 import spools from "../assets/products/spools.jpg";
 import granules from "../assets/products/granules.jpg";
 import ppwoven from "../assets/products/ppwoven.jpg";
@@ -17,6 +17,7 @@ export default function ProductsPage({ navigate }) {
 
   return <div className="inner-page products-page">
     <PageHero eyebrow="Home / Products" title="Products engineered for performance" text="High-performance materials for demanding industrial, construction, textile and packaging applications." />
+    <section className="category-nav"><div className="wrap"><div className="category-nav-row">{PRODUCT_CATEGORIES.map(c=><button key={c.slug} className="category-chip" onClick={()=>navigate(`/products/${c.slug}`)}>{c.name} <span>→</span></button>)}</div></div></section>
     <section className="catalog"><div className="wrap">
       <div className="catalog-toolbar">
         <div><p className="eyebrow">Our product range</p><h2>{filtered.length} product families</h2></div>

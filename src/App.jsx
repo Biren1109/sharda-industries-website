@@ -4,14 +4,25 @@ import Footer from "./components/Footer";
 import WhatsAppFloat from "./components/WhatsAppFloat";
 import Home from "./pages/Home";
 import ProductsPage from "./pages/ProductsPage";
+import ProductCategoryPage from "./pages/ProductCategoryPage";
 import ContactPage from "./pages/ContactPage";
 import AboutPage from "./pages/AboutPage";
+import InfoPage from "./pages/InfoPage";
+import GalleryPage from "./pages/GalleryPage";
+import DownloadsPage from "./pages/DownloadsPage";
 
 const routes = {
   "/": Home,
   "/products": ProductsPage,
   "/about": AboutPage,
   "/contact": ContactPage,
+  "/gallery": GalleryPage,
+  "/downloads": DownloadsPage,
+  "/infrastructure": (props) => <InfoPage {...props} slug="infrastructure" />,
+  "/vision-mission": (props) => <InfoPage {...props} slug="vision-mission" />,
+  "/quality-policy": (props) => <InfoPage {...props} slug="quality-policy" />,
+  "/sustainability-initiatives": (props) => <InfoPage {...props} slug="sustainability-initiatives" />,
+  "/exports": (props) => <InfoPage {...props} slug="exports" />,
 };
 
 export default function App() {
@@ -38,13 +49,22 @@ export default function App() {
     return () => delete window.__navigate;
   }, []);
 
-  const Page = routes[path] || Home;
+  let Page = routes[path];
+  let pageProps = { navigate };
+
+  if (!Page && path.startsWith("/products/")) {
+    const slug = path.replace("/products/", "");
+    Page = ProductCategoryPage;
+    pageProps = { navigate, slug };
+  }
+
+  if (!Page) Page = Home;
 
   return (
     <div className="app-shell">
       <Header path={path} navigate={navigate} />
       <main>
-        <Page navigate={navigate} />
+        <Page {...pageProps} />
       </main>
       <Footer navigate={navigate} />
       <WhatsAppFloat />
